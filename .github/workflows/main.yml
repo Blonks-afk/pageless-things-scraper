@@ -8,21 +8,21 @@ on:
       - main
 jobs:
   generate-page-ids:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5 
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: '3.12.1'
+          python-version: '>=3.12'
       - run: pip install requests
       - run: python idscrape.py
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: 'temurin'
           java-version: '11'
       - run: ./gradlew build
       - run: ./gradlew run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           path: |
             page_ids.h2.mv.db
@@ -30,13 +30,13 @@ jobs:
             npc_ids.txt
           name: scraper-outputs
   commit-files-to-repo:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: generate-page-ids
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: db
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: scraper-outputs
       - run: |
